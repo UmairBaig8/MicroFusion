@@ -37,8 +37,8 @@
 ## 🚀 Quickstart
 
 ```bash
-git clone https://github.com/your-org/microuis
-cd microuis
+git clone https://github.com/UmairBaig8/MicroUI.git
+cd MicroUIs
 ```
 
 ### Option A: Docker (recommended)
@@ -124,29 +124,20 @@ Stop reading blog posts. Clone, run, and learn.
 
 ## 🏗 Architecture
 
-<p align="center">
-  <pre>
-┌─────────────────────────────────────────────────────────────┐
-│                        Browser                              │
-│  ┌──────────────────────────────────────────────────────┐   │
-│  │                   Shell Container                     │   │
-│  │  ┌──────────────┐  ┌──────────────┐  ┌────────────┐  │   │
-│  │  │  Dashboard   │  │  Settings    │  │   Shared   │  │   │
-│  │  │  (Remote)    │  │  (Remote)    │  │  UI Kit    │  │   │
-│  │  └──────────────┘  └──────────────┘  └────────────┘  │   │
-│  └──────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-         │                                      ▲
-         │  HTTP /api/                           │
-         ▼                                      │
-┌─────────────────────────────────────────────────────────────┐
-│                    NGINX API Gateway                         │
-│  /api/dashboard/* ──▶ Dashboard FastAPI                      │
-│  /api/settings/*  ──▶ Settings FastAPI                       │
-│  /api/*           ──▶ Shell Spring Boot                      │
-└─────────────────────────────────────────────────────────────┘
-  </pre>
-</p>
+```mermaid
+graph TD
+    Browser(("🌐 Browser")) -->|"Loads Shell"| ShellApp(("🖼️ Shell App"))
+    ShellApp -.->|"Module Federation"| DashMFE(("📊 Dashboard MFE"))
+    ShellApp -.->|"Module Federation"| SettMFE(("⚙️ Settings MFE"))
+    NGINX_GW(("⚙️ NGINX API Gateway"))
+    Browser -->|"HTTP /api/*"| NGINX_GW
+    NGINX_GW -->|"/api/dashboard/*"| DashAPI(("FastAPI"))
+    NGINX_GW -->|"/api/settings/*"| SettAPI(("FastAPI"))
+    NGINX_GW -->|"/api/*"| ShellAPI(("Spring Boot"))
+    DashMFE --> DashAPI
+    SettMFE --> SettAPI
+    ShellApp --> ShellAPI
+```
 
 [▶ Full architecture deep-dive →](ARCHITECTURE.md)
 
@@ -256,4 +247,4 @@ microuis/
 
 ## 📄 License
 
-MIT © [Your Name/Org]
+MIT © 2024 Umair Baig

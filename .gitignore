@@ -27,6 +27,7 @@ hs_err_pid*
 .idea/
 *.gradle
 build/
+.mvn/
 
 ### Python ###
 __pycache__/
@@ -36,9 +37,11 @@ __pycache__/
 .venv/
 venv/
 *.egg
+.pytest_cache/
 
 ### React ###
 .webpack-cache/
+.npm/
 
 ### Environment ###
 .env
@@ -63,3 +66,6 @@ Thumbs.db
 ### Coverage ###
 coverage/
 .nyc_output/
+
+### Local dev context ###
+.opencode/

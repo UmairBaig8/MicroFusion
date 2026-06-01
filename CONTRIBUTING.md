@@ -19,8 +19,8 @@ This project adheres to the [Contributor Covenant](https://www.contributor-coven
 
 ```bash
 # Clone and go
-git clone https://github.com/your-org/microuis
-cd microuis
+git clone https://github.com/UmairBaig8/MicroUI.git
+cd MicroUIs
 
 # Docker (recommended — starts everything)
 npm run docker:build && npm run docker:up
@@ -66,7 +66,7 @@ npm run dev:angular       # Runs dev.sh — starts all Angular services
 ## Project Structure
 
 ```
-microuis/
+MicroUIs/
 ├── angular/       # Angular + Spring Boot + FastAPI stack
 ├── react/         # React + Spring Boot + FastAPI stack
 ├── docker-compose.yml
@@ -77,7 +77,7 @@ Changes to **shared patterns** (themes, auth, events) should be mirrored across 
 
 ## Reporting Issues
 
-Open a [GitHub Issue](https://github.com/your-org/microuis/issues) with:
+Open a [GitHub Issue](https://github.com/UmairBaig8/MicroUI/issues) with:
 - Steps to reproduce
 - Expected vs actual behavior
 - Screenshots if applicable
@@ -85,4 +85,4 @@ Open a [GitHub Issue](https://github.com/your-org/microuis/issues) with:
 
 ## Questions?
 
-Open a [Discussion](https://github.com/your-org/microuis/discussions) — we're happy to help.
+Open a [Discussion](https://github.com/UmairBaig8/MicroUI/discussions) — we're happy to help.
