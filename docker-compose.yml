@@ -1,0 +1,80 @@
+services:
+  # ─── React (Spring Boot shell + FastAPI remotes) ───
+  react-host:
+    build:
+      context: ./react/host-shell
+      dockerfile: Dockerfile
+    ports: ["3000:80"]
+    env_file: .env
+    environment:
+      REACT_DASHBOARD_URL: ${REACT_DASHBOARD_URL:-http://react-dashboard:80/remoteEntry.js}
+      REACT_SETTINGS_URL: ${REACT_SETTINGS_URL:-http://react-settings:80/remoteEntry.js}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+
+  react-dashboard:
+    build:
+      context: ./react/remote-dashboard
+      dockerfile: Dockerfile
+    ports: ["3001:80"]
+    env_file: .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+
+  react-settings:
+    build:
+      context: ./react/remote-settings
+      dockerfile: Dockerfile
+    ports: ["3002:80"]
+    env_file: .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+
+  # ─── Angular (Spring Boot shell + FastAPI remotes) ───
+  angular-shell:
+    build:
+      context: ./angular
+      dockerfile: shell/Dockerfile
+    ports: ["4000:80"]
+    env_file: .env
+    environment:
+      ANGULAR_DASHBOARD_URL: ${ANGULAR_DASHBOARD_URL:-http://angular-dashboard:80/remoteEntry.json}
+      ANGULAR_SETTINGS_URL: ${ANGULAR_SETTINGS_URL:-http://angular-settings:80/remoteEntry.json}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+
+  angular-dashboard:
+    build:
+      context: ./angular
+      dockerfile: mfe-dashboard/Dockerfile
+    ports: ["4101:80"]
+    env_file: .env
+    environment:
+      REGISTRY_URL: ${REGISTRY_URL:-http://angular-shell:80/api/registry}
+      ANGULAR_DASHBOARD_SELF: ${ANGULAR_DASHBOARD_SELF:-http://angular-dashboard:80}
+      ANGULAR_DASHBOARD_URL: ${ANGULAR_DASHBOARD_URL:-http://angular-dashboard:80/remoteEntry.json}
+      SERVICE_NAME: dashboard
+      SERVICE_API_PREFIX: /api/dashboard
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s
+
+  angular-settings:
+    build:
+      context: ./angular
+      dockerfile: mfe-settings/Dockerfile
+    ports: ["4102:80"]
+    env_file: .env
+    environment:
+      REGISTRY_URL: ${REGISTRY_URL:-http://angular-shell:80/api/registry}
+      ANGULAR_SETTINGS_SELF: ${ANGULAR_SETTINGS_SELF:-http://angular-settings:80}
+      ANGULAR_SETTINGS_URL: ${ANGULAR_SETTINGS_URL:-http://angular-settings:80/remoteEntry.json}
+      SERVICE_NAME: settings
+      SERVICE_API_PREFIX: /api/settings
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 10s

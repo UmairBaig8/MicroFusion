@@ -1,0 +1,19 @@
+{
+  "name": "micro-uis-example",
+  "private": true,
+  "scripts": {
+    "install:react": "npm --prefix react/remote-dashboard install && npm --prefix react/remote-settings install && npm --prefix react/host-shell install",
+    "start:react:dashboard": "npm --prefix react/remote-dashboard start",
+    "start:react:settings": "npm --prefix react/remote-settings start",
+    "start:react:host": "npm --prefix react/host-shell start",
+    "install:angular": "cd angular/shared-lib && npm install && npm run build && cd ../shell && npm install && cd ../mfe-dashboard && npm install && cd ../mfe-settings && npm install",
+    "build:angular": "cd angular/shared-lib && npm run build && cd ../mfe-dashboard && npm run build && cd ../mfe-settings && npm run build && cd ../shell && npm run build",
+    "dev:angular": "./angular/dev.sh",
+    "docker:build:react": "docker compose build react-host react-dashboard react-settings",
+    "docker:build:angular": "docker compose build angular-shell angular-dashboard angular-settings",
+    "docker:build": "docker compose build",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:ps": "docker compose ps"
+  }
+}

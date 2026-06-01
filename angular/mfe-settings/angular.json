@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "projects": {
+    "mfe-settings": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "mfe-settings:build-dev",
+            "federationConfig": "federation.config.js",
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "scripts": ["node_modules/es-module-shims/dist/es-module-shims.js"],
+            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": ["src/styles.css"],
+            "outputPath": "dist/mfe-settings"
+          },
+          "configurations": {
+            "production": { "target": "mfe-settings:build-dev:production", "outputHashing": "all" },
+            "development": { "target": "mfe-settings:build-dev:development", "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "development"
+        },
+        "build-dev": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts", "tsConfig": "tsconfig.app.json",
+            "scripts": ["node_modules/es-module-shims/dist/es-module-shims.js"],
+            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": ["src/styles.css"], "outputPath": "dist/mfe-settings"
+          },
+          "configurations": {
+            "production": { "outputHashing": "all" },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "port": 4102 },
+          "configurations": {
+            "production": { "buildTarget": "mfe-settings:build-dev:production" },
+            "development": { "buildTarget": "mfe-settings:build-dev:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

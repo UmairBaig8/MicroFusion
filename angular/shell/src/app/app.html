@@ -1,0 +1,57 @@
+<div class="layout">
+  <nav class="sidebar">
+    <h2 class="logo">MicroUIs (Angular)</h2>
+    <div class="theme-line">Theme: {{ themeLabel() }}</div>
+    <div class="auth-box">
+      @if (auth | async; as user) {
+        <div class="user-line">{{ user.user.name }} <span class="badge">{{ user.user.role }}</span></div>
+        <lib-button variant="danger" size="sm" (onClick)="logout()">Logout</lib-button>
+      } @else {
+        <div class="login-form">
+          <input #username placeholder="Username" class="login-input" />
+          <input #password type="password" placeholder="Password" class="login-input" />
+          <lib-button variant="primary" size="sm" (onClick)="login(username.value, password.value)">Login</lib-button>
+        </div>
+        @if (loginError) { <div class="login-err">{{ loginError }}</div> }
+      }
+    </div>
+    <lib-button variant="ghost" size="sm" (onClick)="themeService.cycle()">{{ toggleLabel() }}</lib-button>
+    <label class="role-toggle">Role: <select [ngModel]="userRole()" (ngModelChange)="setRole($event)"><option value="user">User</option><option value="admin">Admin</option></select></label>
+    <hr class="divider" />
+
+    @for (s of services(); track s.name) {
+      <button class="nav-btn" [class.active]="activeKey() === s.name"
+        [disabled]="!s.online" [style.opacity]="s.online ? 1 : 0.5"
+        (click)="s.online && navigate(s.name)">
+        <span class="nav-icon">{{ s.name[0]?.toUpperCase() }}</span>
+        {{ s.name }}
+        <span class="nav-badge" [style.color]="s.online ? '#a5b4fc' : '#fca5a5'">{{ s.online ? 'live' : 'offline' }}</span>
+      </button>
+    }
+
+    <button class="nav-btn" (click)="navigate(null)">Home</button>
+    <button class="nav-btn refresh-btn" (click)="loadRegistry()">Refresh registry</button>
+    <div class="footer"><small>{{ services().length }} services registered</small></div>
+  </nav>
+  <main class="main">
+    @if (!activeKey()) {
+      <div class="welcome">
+        <h1>Welcome to MicroUIs Shell</h1>
+        <p>Angular + Spring Boot + FastAPI + Service Registry</p>
+        <table class="table">
+          <tr><th>Service</th><th>API</th><th>Status</th></tr>
+          @for (s of services(); track s.name) {
+            <tr>
+              <td><strong>{{ s.name }}</strong></td>
+              <td><code>{{ s.apiPrefix }}</code></td>
+              <td><span [style.color]="s.online ? 'var(--color-success)' : 'var(--color-danger)'">{{ s.online ? 'Online' : 'Offline' }}</span></td>
+            </tr>
+          }
+        </table>
+        <p class="hint">Services self-register at startup via <code>POST /api/registry/register</code></p>
+      </div>
+    }
+    @if (activeKey() === 'dashboard') { <app-remote-outlet remoteName="mfeDashboard" moduleName="./Component" /> }
+    @if (activeKey() === 'settings') { <app-remote-outlet remoteName="mfeSettings" moduleName="./Component" /> }
+  </main>
+</div>
