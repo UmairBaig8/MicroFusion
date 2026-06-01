@@ -37,7 +37,7 @@
 ## 🚀 Quickstart
 
 ```bash
-git clone https://github.com/UmairBaig8/MicroUI.git
+git clone https://github.com/UmairBaig8/MicroFusion.git
 cd MicroUIs
 ```
 

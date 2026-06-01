@@ -19,7 +19,7 @@ This project adheres to the [Contributor Covenant](https://www.contributor-coven
 
 ```bash
 # Clone and go
-git clone https://github.com/UmairBaig8/MicroUI.git
+git clone https://github.com/UmairBaig8/MicroFusion.git
 cd MicroUIs
 
 # Docker (recommended — starts everything)
@@ -77,7 +77,7 @@ Changes to **shared patterns** (themes, auth, events) should be mirrored across 
 
 ## Reporting Issues
 
-Open a [GitHub Issue](https://github.com/UmairBaig8/MicroUI/issues) with:
+Open a [GitHub Issue](https://github.com/UmairBaig8/MicroFusion/issues) with:
 - Steps to reproduce
 - Expected vs actual behavior
 - Screenshots if applicable
@@ -85,4 +85,4 @@ Open a [GitHub Issue](https://github.com/UmairBaig8/MicroUI/issues) with:
 
 ## Questions?
 
-Open a [Discussion](https://github.com/UmairBaig8/MicroUI/discussions) — we're happy to help.
+Open a [Discussion](https://github.com/UmairBaig8/MicroFusion/discussions) — we're happy to help.
