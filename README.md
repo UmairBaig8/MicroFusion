@@ -10,7 +10,6 @@
 
 <p align="center">
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href=""><img src="https://img.shields.io/badge/build-passing-brightgreen" alt="Build"></a>
   <a href=""><img src="https://img.shields.io/badge/version-1.0.0-blueviolet" alt="Version"></a>
   <a href=""><img src="https://img.shields.io/badge/React-18-61dafb?logo=react" alt="React 18"></a>
   <a href=""><img src="https://img.shields.io/badge/Angular-21-dd0031?logo=angular" alt="Angular 21"></a>
@@ -35,7 +34,7 @@
 
 ```bash
 git clone https://github.com/UmairBaig8/MicroFusion.git
-cd MicroUIs
+cd MicroFusion
 ```
 
 ### Option A: Docker (recommended)
@@ -70,7 +69,7 @@ npm run dev:angular           # Runs all Angular services
 
 ## ✅ Verified Builds
 
-> Every artifact compiles with **zero errors and zero warnings.** Below is the last verified build — run the commands yourself to reproduce.
+> The table below records a previously reported local build. It is not a live CI result; run the commands yourself to reproduce. Automated dual-stack validation is tracked in [#31](https://github.com/UmairBaig8/MicroFusion/issues/31).
 
 | # | Artifact | Framework | Build Tool | Output | Time |
 |---|----------|-----------|------------|--------|------|
