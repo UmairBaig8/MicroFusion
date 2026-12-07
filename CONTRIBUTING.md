@@ -20,7 +20,7 @@ This project adheres to the [Contributor Covenant](https://www.contributor-coven
 ```bash
 # Clone and go
 git clone https://github.com/UmairBaig8/MicroFusion.git
-cd MicroUIs
+cd MicroFusion
 
 # Docker (recommended — starts everything)
 npm run docker:build && npm run docker:up
@@ -66,7 +66,7 @@ npm run dev:angular       # Runs dev.sh — starts all Angular services
 ## Project Structure
 
 ```
-MicroUIs/
+MicroFusion/
 ├── angular/       # Angular + Spring Boot + FastAPI stack
 ├── react/         # React + Spring Boot + FastAPI stack
 ├── docker-compose.yml
